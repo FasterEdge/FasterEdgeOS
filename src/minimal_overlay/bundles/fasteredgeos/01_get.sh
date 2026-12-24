@@ -8,10 +8,10 @@ set -e
 . ../../common.sh
 
 # 固定的 DontCrack-Manager commit: 由 CI 端到端验证的版本(随上游修复演进手动更新)。
-# 当前 e137ed2: 在 c9b7928 全部深检修复基础上, 补 log_path 默认值双仓契约
+# 当前 ad4ba45: 在 c9b7928 全部深检修复基础上, 补 log_path 默认值双仓契约
 # (applyDefaults + buildArgs logPathVal 回落 ./logs/proc_manager/, 与 DontCrack
 #  -log-path 默认一致, 避免空值覆盖致 file_log 落盘位置偏离; CI run success)。
-DCM_COMMIT=${DCM_COMMIT:-e137ed29a5fc0f96d77b907915474a085bbcd4ec}
+DCM_COMMIT=${DCM_COMMIT:-ad4ba45fc381431e3f1205e7e69c6f7c108f9c59}
 DEST_DIR=$OVERLAY_SOURCE_DIR/DontCrack-Manager
 REPO_URL=https://github.com/FasterEdge/DontCrack-Manager.git
 
@@ -52,9 +52,9 @@ fi
 # demo 服务由 DCM 在 $PATH 中查找 'dontcrack' 并拉起; 镜像必须提供该单体。
 # (CI 实测缺单体时 demo 永远启动失败, healthz 恒 503, Test Docker 必然失败;
 #  本地 WSL 完整链验证: 补上单体后 healthz=ok)
-# 当前 dcdd894: 990ba43(日志预算截断)之上补 webui 前端密码 Bearer 迁移(query 弃用,
+# 当前 4ab6281: 990ba43(日志预算截断)之上补 webui 前端密码 Bearer 迁移(query 弃用,
 #  避免密码进 URL/历史; DC4M CI run#25 success 实证; 70511da trimpath 对齐亦已含)。
-DC4M_COMMIT=${DC4M_COMMIT:-dcdd894d78d3d3fd1dd782bce78a297d01cf3f3c}
+DC4M_COMMIT=${DC4M_COMMIT:-4ab628162d37c7f86bb0defb97cb6229020e84ee}
 SINGLE_SRC=$OVERLAY_SOURCE_DIR/DontCrack4ManyLinux
 SINGLE_REPO=https://github.com/FasterEdge/DontCrack4ManyLinux.git
 
